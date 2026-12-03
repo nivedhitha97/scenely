@@ -75,6 +75,28 @@ On first launch you pick an avatar and watch the short intro story, then land on
 - iOS: Settings → Accessibility → Spoken Content → Voices → Dutch → choose a Netherlands voice (Enhanced or Premium sounds best).
 - Android: Settings → System → Languages → Text-to-speech output → Install voice data → Dutch (Netherlands).
 
+## Share a test build (Android)
+
+Test users get an APK through **Firebase App Distribution**. The APK is built in the cloud with **EAS Build** (free tier), so no Android Studio or local disk space is needed.
+
+1. **Build** (about 10–20 minutes on the free tier):
+   ```bash
+   npx eas-cli build -p android --profile preview
+   ```
+   The `preview` profile in `eas.json` makes an installable APK (internal distribution) that runs without a dev server. The Firebase config files are gitignored, so EAS reads them from the project's **preview** environment variables: the secret file variables `GOOGLE_SERVICES_JSON` and `GOOGLE_SERVICE_INFO_PLIST`, and the `EXPO_PUBLIC_…` values. `app.config.js` uses those on EAS and `./firebase/…` locally. To change one, run `npx eas-cli env:set …` or edit it on expo.dev → Project settings → Environment variables.
+2. **Download** the APK from the link the build prints (or from expo.dev → Builds).
+3. **Upload** it to App Distribution (sign in once with `npx firebase-tools login`):
+   ```bash
+   npx firebase-tools appdistribution:distribute scenely.apk \
+     --app 1:251900794211:android:f2baf1e411781613842f56 \
+     --release-notes "What to test in this build"
+   ```
+4. **Testers:** add testers or groups in the Firebase console (App Distribution → Testers & Groups), then choose them on the release. Firebase emails each tester an invite with install steps.
+
+**Google sign-in on Android** needs the SHA-1 fingerprint of the key EAS signs with. Find it on expo.dev → Project → Credentials → Android, and add it in the Firebase console under Project settings → Your apps → Android app → Add fingerprint. Without it, everything except "Doorgaan met Google" works.
+
+Each new build gets the next `versionCode` automatically (`appVersionSource: remote`).
+
 ## Checks
 
 ```bash
