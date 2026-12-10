@@ -13,6 +13,7 @@ export const ziekenhuisVerpleegkundige: Scene = {
   background: "ziekenhuis",
   character: "shopper",
   start: "t1",
+  keyWords: ["geboortedatum", "zorgpas", "verdieping", "lift", "melden", "balie", "afdeling", "rolstoel"],
   turns: {
     t1: {
       kind: "npc",
@@ -52,7 +53,7 @@ export const ziekenhuisVerpleegkundige: Scene = {
       kind: "npc",
       id: "t5",
       speaker: "Patiënt",
-      text: "Alstublieft. Ik ben geboren op 3 juni 1985.",
+      text: "Alstublieft, mijn zorgpas. Mijn geboortedatum is 3 juni 1985.",
       animation: "shopper-talk",
       next: "t6",
     },
@@ -86,7 +87,7 @@ export const ziekenhuisVerpleegkundige: Scene = {
       kind: "npc",
       id: "t9",
       speaker: "Patiënt",
-      text: "De lift is goed. Dank u wel.",
+      text: "De lift is goed. Was het de tweede verdieping?",
       animation: "shopper-talk",
       next: "t10",
     },
@@ -94,7 +95,7 @@ export const ziekenhuisVerpleegkundige: Scene = {
       kind: "player",
       id: "t10",
       choices: [
-        { id: "balie", label: "Graag gedaan. Meld u boven bij de balie van Cardiologie.", icon: "tick", correct: true, next: "t11", reaction: "tick" },
+        { id: "balie", label: "Ja, de tweede verdieping. Meld u daar bij de balie van Cardiologie.", icon: "tick", correct: true, next: "t11", reaction: "tick" },
         { id: "vakantie", label: "Graag gedaan. Fijne vakantie!", icon: "sun", correct: false, next: "t10", reaction: "cross" },
         { id: "welterusten", label: "Graag gedaan. Welterusten!", icon: "moon", correct: false, next: "t10", reaction: "cross" },
       ],

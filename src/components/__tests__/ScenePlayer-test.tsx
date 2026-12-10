@@ -77,7 +77,7 @@ describe("ScenePlayer", () => {
       await press("Verder");
     }
 
-    expect(screen.getByText("Alstublieft! Fijne dag nog.")).toBeOnTheScreen();
+    expect(screen.getByText("Alstublieft, uw koffie! Fijne dag nog.")).toBeOnTheScreen();
     await press("Klaar");
     expect(onFinish).toHaveBeenCalledWith({
       attempts: { t2: 2, t4: 1, t6: 1 },

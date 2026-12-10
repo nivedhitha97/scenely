@@ -13,6 +13,7 @@ export const supermarktKassa: Scene = {
   background: "supermarkt",
   character: "shopper",
   start: "t1",
+  keyWords: ["tas", "pinnen", "bon", "koffie", "melk", "kaas", "jong"],
   turns: {
     t1: {
       kind: "npc",
@@ -43,7 +44,7 @@ export const supermarktKassa: Scene = {
       kind: "player",
       id: "t4",
       choices: [
-        { id: "totaal", label: "Dat is dan €12,80.", icon: "cash", correct: true, next: "t5", reaction: "tick" },
+        { id: "totaal", label: "Koffie, melk en jonge kaas. Dat is dan €12,80.", icon: "cash", correct: true, next: "t5", reaction: "tick" },
         { id: "kilo", label: "Dat is dan twaalf kilo.", icon: "basket", correct: false, next: "t4", reaction: "cross" },
         { id: "laat", label: "Hoe laat is het?", icon: "clock", correct: false, next: "t4", reaction: "cross" },
       ],

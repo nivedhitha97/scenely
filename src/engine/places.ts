@@ -1,5 +1,5 @@
 import { sceneStatus, type Progress } from "./progress";
-import type { Scene } from "./types";
+import type { Level, Scene } from "./types";
 
 /** A spot on a country's map. Each place holds the scenes (one per role) of one scenario. */
 export type Place = {
@@ -16,6 +16,8 @@ export type Place = {
   door: { x: number; y: number };
   /** Top centre of the place's name label on the map. */
   label?: { x: number; y: number };
+  /** CEFR level of the place's scenes (see docs/curriculum-nl.md). */
+  level: Level;
 };
 
 /** soon: no scenes yet. locked: scenes exist but none is open. open: at least one scene to play. done: every scene completed. */

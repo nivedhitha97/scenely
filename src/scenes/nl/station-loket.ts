@@ -13,6 +13,7 @@ export const stationLoket: Scene = {
   background: "station",
   character: "shopper",
   start: "t1",
+  keyWords: ["kaartje", "enkele reis", "retour", "perron", "trein", "betalen", "vertrekken"],
   turns: {
     t1: {
       kind: "npc",
@@ -43,7 +44,7 @@ export const stationLoket: Scene = {
       kind: "player",
       id: "t4",
       choices: [
-        { id: "kwart-over", label: "Ja, hij vertrekt om kwart over twee van perron drie.", icon: "clock", correct: true, next: "t5", reaction: "tick" },
+        { id: "kwart-over", label: "Ja, de trein vertrekt om kwart over twee van perron drie.", icon: "clock", correct: true, next: "t5", reaction: "tick" },
         { id: "trein-maat", label: "Ja, de trein heeft maat M.", icon: "hanger", correct: false, next: "t4", reaction: "cross" },
         { id: "buikpijn", label: "Nee, ik heb buikpijn.", icon: "steth", correct: false, next: "t4", reaction: "cross" },
       ],
@@ -103,7 +104,7 @@ export const stationLoket: Scene = {
       kind: "end",
       id: "t11",
       speaker: "Reiziger",
-      text: "Dank u wel. Tot ziens!",
+      text: "Dank u wel. Dus perron drie. Tot ziens!",
     },
   },
 };

@@ -57,6 +57,9 @@ export type Badge = {
   icon: string;
 };
 
+/** CEFR level a place's scenes are written for. */
+export type Level = "A1" | "A2" | "B1" | "B2";
+
 export type Scene = {
   id: string;
   language: LanguageCode;
@@ -70,4 +73,9 @@ export type Scene = {
   character: string;
   start: string;
   turns: Record<string, Turn>;
+  /**
+   * Lexicon ids of the words this scene teaches (see engine/words.ts). Only words of the scene's
+   * own level; words from lower levels come back without being listed.
+   */
+  keyWords?: string[];
 };

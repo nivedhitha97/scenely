@@ -44,13 +44,13 @@ describe("Supermarkt scenes", () => {
   });
 
   it("plays the customer's side at the checkout", async () => {
-    const onFinish = await play(supermarktKlant, ["Goedemiddag!", "Nee, dank u. Ik heb een tas.", "Kan ik pinnen?", "Ja, graag."]);
+    const onFinish = await play(supermarktKlant, ["Goedemiddag!", "Nee, dank u. Ik heb een tas.", "Contant, alstublieft.", "Ja, graag."]);
     expect(screen.getByText("Alstublieft. Fijne dag nog!")).toBeOnTheScreen();
-    expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ answers: { t2: "goedemiddag", t4: "eigen-tas", t6: "pinnen", t8: "bon-graag" } }));
+    expect(onFinish).toHaveBeenCalledWith(expect.objectContaining({ answers: { t2: "goedemiddag", t4: "eigen-tas", t6: "contant", t8: "bon-graag" } }));
   });
 
   it("plays the cashier's side", async () => {
-    const onFinish = await play(supermarktKassa, ["Goedemorgen! Heeft u een tas nodig?", "Dat is dan €12,80.", "Ja hoor, dat kan.", "Ja, het is gelukt. Wilt u de bon?"]);
+    const onFinish = await play(supermarktKassa, ["Goedemorgen! Heeft u een tas nodig?", "Koffie, melk en jonge kaas. Dat is dan €12,80.", "Ja hoor, dat kan.", "Ja, het is gelukt. Wilt u de bon?"]);
     expect(screen.getByText("Nee, dank u. Fijne dag!")).toBeOnTheScreen();
     expect(onFinish).toHaveBeenCalled();
   });

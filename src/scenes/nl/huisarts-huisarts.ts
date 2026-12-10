@@ -13,6 +13,7 @@ export const huisartsHuisarts: Scene = {
   background: "huisarts",
   character: "klant",
   start: "t1",
+  keyWords: ["pijn", "dokter", "afspraak"],
   turns: {
     t1: {
       kind: "npc",
@@ -52,7 +53,7 @@ export const huisartsHuisarts: Scene = {
       kind: "npc",
       id: "t5",
       speaker: "Patiënt",
-      text: "Hier, onderin. Ik kan niet goed lopen.",
+      text: "Hier, onderin. Het doet veel pijn. Ik kan niet goed lopen.",
       animation: "klant-talk",
       next: "t6",
     },
@@ -86,7 +87,7 @@ export const huisartsHuisarts: Scene = {
       kind: "npc",
       id: "t9",
       speaker: "Patiënt",
-      text: "Gelukkig. Moet ik terugkomen?",
+      text: "Gelukkig. Moet ik een nieuwe afspraak maken?",
       animation: "klant-talk",
       next: "t10",
     },
@@ -103,7 +104,7 @@ export const huisartsHuisarts: Scene = {
       kind: "end",
       id: "t11",
       speaker: "Patiënt",
-      text: "Dat doe ik. Dank u wel, dokter.",
+      text: "Dat doe ik. Ik maak meteen een afspraak. Dank u wel, dokter.",
     },
   },
 };

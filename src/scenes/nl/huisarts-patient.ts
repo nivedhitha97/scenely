@@ -13,6 +13,7 @@ export const huisartsPatient: Scene = {
   background: "huisarts",
   character: "dokter",
   start: "t1",
+  keyWords: ["pijn", "dokter", "afspraak", "ziek", "koorts", "terugkomen"],
   turns: {
     t1: {
       kind: "npc",
@@ -35,7 +36,7 @@ export const huisartsPatient: Scene = {
       kind: "npc",
       id: "t3",
       speaker: "Huisarts",
-      text: "Sinds wanneer heeft u dat?",
+      text: "Sinds wanneer heeft u pijn?",
       animation: "dokter-talk",
       next: "t4",
     },
@@ -94,7 +95,7 @@ export const huisartsPatient: Scene = {
       kind: "player",
       id: "t10",
       choices: [
-        { id: "doe-ik", label: "Goed, dat doe ik. Dank u wel.", icon: "tick", correct: true, next: "t11", reaction: "tick" },
+        { id: "doe-ik", label: "Goed, dat doe ik. Dank u wel, dokter.", icon: "tick", correct: true, next: "t11", reaction: "tick" },
         { id: "twee-ons", label: "Goed, twee ons, alstublieft.", icon: "cheese", correct: false, next: "t10", reaction: "cross" },
         { id: "perron", label: "Goed, perron zes.", icon: "train", correct: false, next: "t10", reaction: "cross" },
       ],

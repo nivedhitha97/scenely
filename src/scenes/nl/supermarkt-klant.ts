@@ -13,6 +13,7 @@ export const supermarktKlant: Scene = {
   background: "supermarkt",
   character: "kassa",
   start: "t1",
+  keyWords: ["tas", "pinnen", "contant", "bon", "koffie", "melk"],
   turns: {
     t1: {
       kind: "npc",
@@ -52,7 +53,7 @@ export const supermarktKlant: Scene = {
       kind: "npc",
       id: "t5",
       speaker: "Kassamedewerker",
-      text: "Dat is dan €7,40.",
+      text: "Koffie en melk. Dat is dan €7,40. Pinnen of contant?",
       animation: "kassa-register",
       next: "t6",
     },
@@ -60,7 +61,8 @@ export const supermarktKlant: Scene = {
       kind: "player",
       id: "t6",
       choices: [
-        { id: "pinnen", label: "Kan ik pinnen?", icon: "card", correct: true, next: "t7", reaction: "tick" },
+        { id: "pinnen", label: "Pinnen, alstublieft.", icon: "card", correct: true, next: "t7", reaction: "tick" },
+        { id: "contant", label: "Contant, alstublieft.", icon: "cash", correct: true, next: "t7", reaction: "tick" },
         { id: "tijd", label: "Het is zeven uur.", icon: "clock", correct: false, next: "t6", reaction: "cross" },
         { id: "koffie", label: "Een koffie, alstublieft.", icon: "coffee", correct: false, next: "t6", reaction: "cross" },
       ],
@@ -69,7 +71,7 @@ export const supermarktKlant: Scene = {
       kind: "npc",
       id: "t7",
       speaker: "Kassamedewerker",
-      text: "Ja hoor. Wilt u de bon?",
+      text: "Prima. Wilt u de bon?",
       animation: "kassa-ask",
       next: "t8",
     },

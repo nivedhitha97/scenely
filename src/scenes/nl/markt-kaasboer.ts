@@ -13,6 +13,7 @@ export const marktKaasboer: Scene = {
   background: "markt",
   character: "klant",
   start: "t1",
+  keyWords: ["kaas", "jong", "oud", "proeven", "lekker", "ons", "pinnen", "bon"],
   turns: {
     t1: {
       kind: "npc",
@@ -43,7 +44,7 @@ export const marktKaasboer: Scene = {
       kind: "player",
       id: "t4",
       choices: [
-        { id: "stukje", label: "Natuurlijk. Alstublieft, een stukje.", icon: "cheese", correct: true, next: "t5", reaction: "tick" },
+        { id: "stukje", label: "Natuurlijk. Proeft u maar, een stukje.", icon: "cheese", correct: true, next: "t5", reaction: "tick" },
         { id: "zondag", label: "Nee, het is zondag.", icon: "close", correct: false, next: "t4", reaction: "cross" },
         { id: "paskamer", label: "Ja, in de paskamer.", icon: "hanger", correct: false, next: "t4", reaction: "cross" },
       ],
@@ -77,7 +78,7 @@ export const marktKaasboer: Scene = {
       kind: "player",
       id: "t8",
       choices: [
-        { id: "pinnen", label: "Ja hoor. Dat is dan €6,20.", icon: "card", correct: true, next: "t9", reaction: "tick" },
+        { id: "pinnen", label: "Ja hoor. Dat is dan €6,20. Wilt u de bon?", icon: "card", correct: true, next: "t9", reaction: "tick" },
         { id: "perron-vijf", label: "Ja, op perron vijf.", icon: "train", correct: false, next: "t8", reaction: "cross" },
         { id: "geen-tijd", label: "Nee, ik heb geen tijd.", icon: "clock", correct: false, next: "t8", reaction: "cross" },
       ],
@@ -86,7 +87,7 @@ export const marktKaasboer: Scene = {
       kind: "end",
       id: "t9",
       speaker: "Klant",
-      text: "Dank u wel. Fijne dag!",
+      text: "Nee, dank u. Fijne dag!",
     },
   },
 };

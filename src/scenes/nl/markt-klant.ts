@@ -13,6 +13,7 @@ export const marktKlant: Scene = {
   background: "markt",
   character: "kaasboer",
   start: "t1",
+  keyWords: ["kaas", "jong", "oud", "proeven", "lekker", "pond", "pinnen", "contant"],
   turns: {
     t1: {
       kind: "npc",
@@ -100,10 +101,27 @@ export const marktKlant: Scene = {
       ],
     },
     t11: {
-      kind: "end",
+      kind: "npc",
       id: "t11",
       speaker: "Kaasboer",
-      text: "Dat is dan €8,50. Dank u wel en tot de volgende keer!",
+      text: "Dat is dan €8,50. Pinnen of contant?",
+      animation: "kaasboer-talk",
+      next: "t12",
+    },
+    t12: {
+      kind: "player",
+      id: "t12",
+      choices: [
+        { id: "pinnen", label: "Pinnen, alstublieft.", icon: "card", correct: true, next: "t13", reaction: "tick" },
+        { id: "contant", label: "Contant, alstublieft.", icon: "cash", correct: true, next: "t13", reaction: "tick" },
+        { id: "kaartje", label: "Een kaartje naar Utrecht.", icon: "train", correct: false, next: "t12", reaction: "cross" },
+      ],
+    },
+    t13: {
+      kind: "end",
+      id: "t13",
+      speaker: "Kaasboer",
+      text: "Dank u wel en tot de volgende keer!",
     },
   },
 };

@@ -13,6 +13,7 @@ export const stationReiziger: Scene = {
   background: "station",
   character: "loket",
   start: "t1",
+  keyWords: ["kaartje", "enkele reis", "retour", "perron", "trein", "betalen", "vertrekken", "vertraging"],
   turns: {
     t1: {
       kind: "npc",
@@ -26,7 +27,7 @@ export const stationReiziger: Scene = {
       kind: "player",
       id: "t2",
       choices: [
-        { id: "utrecht", label: "Goedemorgen. Ik wil graag naar Utrecht.", icon: "train", correct: true, next: "t3", reaction: "tick" },
+        { id: "utrecht", label: "Goedemorgen. Ik wil graag een kaartje naar Utrecht.", icon: "train", correct: true, next: "t3", reaction: "tick" },
         { id: "bed", label: "Goedemorgen. Ik wil graag naar bed.", icon: "moon", correct: false, next: "t2", reaction: "cross" },
         { id: "kaas", label: "Goedemorgen. Ik wil graag kaas.", icon: "cheese", correct: false, next: "t2", reaction: "cross" },
       ],
@@ -52,7 +53,7 @@ export const stationReiziger: Scene = {
       kind: "npc",
       id: "t5",
       speaker: "Loketmedewerker",
-      text: "Dat is dan €17,80. Wilt u pinnen?",
+      text: "Dat is dan €17,80. Hoe wilt u betalen?",
       animation: "loket-talk",
       next: "t6",
     },
@@ -60,7 +61,7 @@ export const stationReiziger: Scene = {
       kind: "player",
       id: "t6",
       choices: [
-        { id: "pin", label: "Ja, ik pin.", icon: "card", correct: true, next: "t7", reaction: "tick" },
+        { id: "pin", label: "Ik pin, alstublieft.", icon: "card", correct: true, next: "t7", reaction: "tick" },
         { id: "hoofdpijn", label: "Ja, ik heb hoofdpijn.", icon: "steth", correct: false, next: "t6", reaction: "cross" },
         { id: "maat-l", label: "Nee, ik heb maat L.", icon: "hanger", correct: false, next: "t6", reaction: "cross" },
       ],
@@ -86,7 +87,7 @@ export const stationReiziger: Scene = {
       kind: "npc",
       id: "t9",
       speaker: "Loketmedewerker",
-      text: "Van perron vijf, om tien over negen. Maar hij heeft vijf minuten vertraging.",
+      text: "Van perron vijf, om tien over negen. Maar de trein heeft vijf minuten vertraging.",
       animation: "loket-talk",
       next: "t10",
     },
