@@ -4,6 +4,22 @@ One entry per task or session: what was built, who wrote it (**me**, **pair** or
 
 ---
 
+## 2026-12-10 · SCN-27: CI on every pull request
+
+**Who wrote it:** **Claude**, in "write it" mode (setup work). I review it.
+
+**What was built.**
+- `.github/workflows/ci.yml` runs typecheck, lint and tests on pull requests into `develop` and `main`, and on pushes to `develop`.
+- Node 24 with the npm cache. A newer push cancels the older run. Read-only permissions.
+- A README note under "Checks".
+
+**What I learned.**
+- CI should need no secrets. A clean clone with no `.env.local`, no Firebase files and no generated `expo-env.d.ts` passes all 152 tests, so the workflow stays simple and safe for pull requests.
+
+**What was hard.** Nothing yet. Check the first real run on GitHub.
+
+---
+
 ## 2026-12-10 · SCN-59: word list and "words come back"
 
 **Who wrote it:** **Claude**. I decided the design and approved every dialogue change. The code, the tests and the scene edits were written by Claude.

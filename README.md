@@ -105,6 +105,8 @@ npm run typecheck   # TypeScript strict mode
 npx expo lint       # ESLint
 ```
 
+GitHub Actions runs the same three checks on every pull request into `develop` or `main` and on every push to `develop` (`.github/workflows/ci.yml`). It needs no secrets: no test reads the Firebase config, so a fresh clone passes without `.env.local`.
+
 ## Project layout
 
 ```
