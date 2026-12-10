@@ -13,6 +13,7 @@ export const ziekenhuisPatient: Scene = {
   background: "ziekenhuis",
   character: "verpleegkundige",
   start: "t1",
+  keyWords: ["geboortedatum", "zorgpas", "verdieping", "lift", "omdat", "melden"],
   turns: {
     t1: {
       kind: "npc",
@@ -60,7 +61,7 @@ export const ziekenhuisPatient: Scene = {
       kind: "player",
       id: "t6",
       choices: [
-        { id: "pas", label: "Ja, alstublieft. Hier is mijn pas.", icon: "card", correct: true, next: "t7", reaction: "tick" },
+        { id: "pas", label: "Ja, alstublieft. Hier is mijn zorgpas.", icon: "card", correct: true, next: "t7", reaction: "tick" },
         { id: "honger", label: "Nee, ik heb geen honger.", icon: "bread", correct: false, next: "t6", reaction: "cross" },
         { id: "fiets", label: "Ja, mijn fiets staat buiten.", icon: "bag", correct: false, next: "t6", reaction: "cross" },
       ],
@@ -86,7 +87,7 @@ export const ziekenhuisPatient: Scene = {
       kind: "npc",
       id: "t9",
       speaker: "Verpleegkundige",
-      text: "Ja, precies. U moet daar even wachten, omdat de dokter nog bezig is.",
+      text: "Ja, precies. Meld u daar voor uw afspraak. U moet even wachten, omdat de dokter nog bezig is.",
       animation: "verpleegkundige-talk",
       next: "t10",
     },

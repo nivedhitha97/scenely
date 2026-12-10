@@ -13,6 +13,7 @@ export const schoolLeraar: Scene = {
   background: "school",
   character: "klant",
   start: "t1",
+  keyWords: ["klas", "thuis", "omdat"],
   turns: {
     t1: {
       kind: "npc",
@@ -43,7 +44,7 @@ export const schoolLeraar: Scene = {
       kind: "player",
       id: "t4",
       choices: [
-        { id: "goed", label: "Het gaat goed. Hij leest heel goed en hij helpt andere kinderen.", icon: "school", correct: true, next: "t5", reaction: "tick" },
+        { id: "goed", label: "Het gaat goed. Hij leest heel goed en hij helpt andere kinderen in de klas.", icon: "school", correct: true, next: "t5", reaction: "tick" },
         { id: "maat", label: "Het gaat goed. Hij heeft maat L.", icon: "hanger", correct: false, next: "t4", reaction: "cross" },
         { id: "kost", label: "Het gaat goed. Hij kost €8,50.", icon: "cash", correct: false, next: "t4", reaction: "cross" },
       ],
@@ -60,7 +61,7 @@ export const schoolLeraar: Scene = {
       kind: "player",
       id: "t6",
       choices: [
-        { id: "eerder", label: "Dat zie ik ook. Kan hij misschien wat eerder naar bed?", icon: "moon", correct: true, next: "t7", reaction: "tick" },
+        { id: "eerder", label: "Dat zie ik in de klas ook. Kan hij misschien wat eerder naar bed?", icon: "moon", correct: true, next: "t7", reaction: "tick" },
         { id: "bon", label: "Dat zie ik ook. Wilt u de bon?", icon: "receipt", correct: false, next: "t6", reaction: "cross" },
         { id: "proeven", label: "Dat zie ik ook. Wilt u proeven?", icon: "cheese", correct: false, next: "t6", reaction: "cross" },
       ],
@@ -69,7 +70,7 @@ export const schoolLeraar: Scene = {
       kind: "npc",
       id: "t7",
       speaker: "Ouder",
-      text: "Ja, dat gaan we proberen. Mag hij morgen eerder weg? Hij moet naar de huisarts.",
+      text: "Ja, dat gaan we thuis proberen. Mag hij morgen eerder weg? Hij heeft een afspraak bij de huisarts.",
       animation: "klant-talk",
       next: "t8",
     },

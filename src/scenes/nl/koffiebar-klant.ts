@@ -10,6 +10,7 @@ export const koffiebarKlant: Scene = {
   background: "cafe",
   character: "barista",
   start: "t1",
+  keyWords: ["koffie", "melk", "zwart", "pinnen", "contant"],
   turns: {
     t1: {
       kind: "npc",
@@ -66,7 +67,7 @@ export const koffiebarKlant: Scene = {
       kind: "end",
       id: "t7",
       speaker: "Barista",
-      text: "Alstublieft! Fijne dag nog.",
+      text: "Alstublieft, uw koffie! Fijne dag nog.",
     },
   },
 };

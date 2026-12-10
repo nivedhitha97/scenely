@@ -132,6 +132,7 @@ src/
 │   ├── summary.ts       # what a play-through covered, for "Goed gedaan!"
 │   ├── result.ts        # passes a play-through to the completion screen
 │   ├── validate.ts      # catches broken scene data
+│   ├── words.ts         # word list types; counts how often each key word comes back per level
 │   └── __tests__/
 ├── hooks/
 │   ├── useGame.tsx      # saved progress and avatar, shared by all screens
@@ -152,7 +153,7 @@ src/
 │   └── storage.ts       # AsyncStorage: progress per language, avatar
 ├── scenes/
 │   ├── index.ts         # unlock order per language
-│   └── nl/              # Dutch scenes, one file per scene, and places.ts (the map's places)
+│   └── nl/              # Dutch scenes, one file per scene, places.ts (the map's places, with their level) and lexicon.ts (the word list)
 └── themes/
     ├── types.ts         # colour and font tokens every language theme provides
     └── nl.ts            # Nederland theme
@@ -227,11 +228,21 @@ The reducer (`src/engine/reducer.ts`) is a pure state machine with four actions:
 1. Create `src/scenes/nl/<scene-id>.ts` exporting a `Scene` (copy `koffiebar-klant.ts` as a starting point).
 2. Add it to `scenesNl` in `src/scenes/index.ts`. Its position in that list is its unlock position.
 3. Add its id to the right place's `sceneIds` in `src/scenes/nl/places.ts`.
-4. Run `npm test`. The scene-data test runs `validateScene` on every scene and reports broken links, turns without a correct answer, and scenes whose end can't be reached.
+4. List the words the scene teaches in `keyWords`, and add any new ones to `src/scenes/nl/lexicon.ts` (see below).
+5. Run `npm test`. The scene-data test runs `validateScene` on every scene and reports broken links, turns without a correct answer, and scenes whose end can't be reached. The word test checks the key words.
 
 **Content rules:** 4–8 turns, one goal, short A1–A2 sentences, one register per scene (formal `u` or informal `je`), no straight quotes (use “ ” and ’). Split a scenario into one scene per role only when the roles have different goals (customer vs barista). Friends or neighbours get one scene.
 
 **Register in the café scenes:** both versions use formal `u`, because a café is a service setting.
+
+## Words come back
+
+A word sticks after about 7 encounters, so every word a scene teaches has to come back within its level. The plan behind this, including the flashcards and the woordenboek still to come, is in `docs/word-learning-design.md`.
+
+- **Word list:** `src/scenes/nl/lexicon.ts` lists each taught word with the spellings that count as it (*pinnen*, *pin*, *pint*) and its level. Grammar words and greetings are left out.
+- **Key words:** each scene lists the words it teaches in `keyWords`, only words of its own level. Each place has a level in `places.ts` (A1: koffiebar, supermarkt, markt; A2: kledingwinkel, huisarts, station; B1: ziekenhuis, school).
+- **The check:** encounters = times in the scene text (what characters say and the right answers) + scenes the word is in + 1 for its flashcard. `npm test` fails when a key word is below 7 within its level. Words that only make sense at one place (*paskamer*, *perron*) are marked `placeWord` and may fall short.
+- **Report:** `WORD_REPORT=1 npx jest words` prints every word's count per level.
 
 ## Add a language (later)
 

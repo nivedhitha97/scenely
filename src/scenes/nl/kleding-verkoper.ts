@@ -13,6 +13,7 @@ export const kledingVerkoper: Scene = {
   background: "kleding",
   character: "shopper",
   start: "t1",
+  keyWords: ["maat", "passen", "jas", "paskamer", "kosten", "ruilen"],
   turns: {
     t1: {
       kind: "npc",

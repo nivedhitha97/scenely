@@ -10,6 +10,7 @@ export const koffiebarBarista: Scene = {
   background: "cafe-counter",
   character: "klant",
   start: "t1",
+  keyWords: ["koffie", "melk", "zwart", "pinnen", "contant", "bon", "lekker"],
   turns: {
     t1: {
       kind: "npc",
@@ -24,7 +25,7 @@ export const koffiebarBarista: Scene = {
       id: "t2",
       choices: [
         { id: "melk-zwart", label: "Met melk of zwart?", icon: "milk", correct: true, next: "t3", reaction: "tick" },
-        { id: "nog-iets", label: "Wilt u er nog iets bij?", icon: "cup", correct: true, next: "t3", reaction: "tick" },
+        { id: "nog-iets", label: "Wilt u er melk bij?", icon: "cup", correct: true, next: "t3", reaction: "tick" },
         { id: "bier", label: "Hier is uw bier.", icon: "beer", correct: false, next: "t2", reaction: "cross" },
       ],
     },
@@ -40,7 +41,7 @@ export const koffiebarBarista: Scene = {
       kind: "player",
       id: "t4",
       choices: [
-        { id: "prijs", label: "Dat is €2,50.", icon: "card", correct: true, next: "t5", reaction: "coffee" },
+        { id: "prijs", label: "Dat is €2,50. Pinnen of contant?", icon: "card", correct: true, next: "t5", reaction: "coffee" },
         { id: "doei", label: "Tot ziens, fijne dag.", icon: "wave", correct: false, next: "t4", reaction: "cross" },
       ],
     },
@@ -56,7 +57,7 @@ export const koffiebarBarista: Scene = {
       kind: "player",
       id: "t6",
       choices: [
-        { id: "dank", label: "Alstublieft, dank u wel!", icon: "tick", correct: true, next: "t7", reaction: "tick" },
+        { id: "dank", label: "Alstublieft. Wilt u de bon?", icon: "tick", correct: true, next: "t7", reaction: "tick" },
         { id: "bier", label: "Een bier, alstublieft.", icon: "beer", correct: false, next: "t6", reaction: "cross" },
       ],
     },
@@ -64,7 +65,7 @@ export const koffiebarBarista: Scene = {
       kind: "end",
       id: "t7",
       speaker: "Klant",
-      text: "Dank u wel. Tot ziens!",
+      text: "Nee, dank u. Mmm, lekker! Tot ziens!",
     },
   },
 };

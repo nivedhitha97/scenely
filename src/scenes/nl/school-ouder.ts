@@ -13,6 +13,7 @@ export const schoolOuder: Scene = {
   background: "school",
   character: "leraar",
   start: "t1",
+  keyWords: ["klas", "thuis", "omdat", "rekenen", "oefenen"],
   turns: {
     t1: {
       kind: "npc",
@@ -69,7 +70,7 @@ export const schoolOuder: Scene = {
       kind: "npc",
       id: "t7",
       speaker: "Leraar",
-      text: "Ik geef u een paar spelletjes mee. Tien minuten per dag is genoeg.",
+      text: "Ik geef u een paar spelletjes mee voor thuis. Die doen we ook in de klas. Tien minuten per dag is genoeg.",
       animation: "leraar-talk",
       next: "t8",
     },

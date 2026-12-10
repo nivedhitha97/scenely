@@ -13,6 +13,7 @@ export const kledingKlant: Scene = {
   background: "kleding",
   character: "verkoper",
   start: "t1",
+  keyWords: ["maat", "passen", "trui", "paskamer", "kosten", "betalen", "ruilen"],
   turns: {
     t1: {
       kind: "npc",
@@ -102,7 +103,7 @@ export const kledingKlant: Scene = {
       kind: "player",
       id: "t11",
       choices: [
-        { id: "neem", label: "Deze past goed. Ik neem hem.", icon: "tick", correct: true, next: "t12", reaction: "tick" },
+        { id: "neem", label: "Deze past goed. Ik neem hem. Wat kost hij?", icon: "tick", correct: true, next: "t12", reaction: "tick" },
         { id: "gegeten", label: "Ik heb hem gisteren gegeten.", icon: "bread", correct: false, next: "t11", reaction: "cross" },
         { id: "ons", label: "Twee ons, alstublieft.", icon: "cheese", correct: false, next: "t11", reaction: "cross" },
       ],
@@ -111,7 +112,7 @@ export const kledingKlant: Scene = {
       kind: "end",
       id: "t12",
       speaker: "Verkoper",
-      text: "Mooi! U kunt bij de kassa betalen. Ruilen kan binnen dertig dagen.",
+      text: "Mooi! Hij kost €39,95. U kunt bij de kassa betalen. Ruilen kan binnen dertig dagen.",
     },
   },
 };
